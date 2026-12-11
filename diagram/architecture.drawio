@@ -1,0 +1,219 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="u8_DtNtF6KPL-KmiBuXr">
+    <mxGraphModel dx="1893" dy="1491" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;%%{init: {&#39;theme&#39;: &#39;neutral&#39;}}%%\nflowchart LR\n    P1[\&quot;&lt;b&gt;Event Producers&lt;/b&gt;&lt;br/&gt;AWS CLI / Python boto3\&quot;]\n\n    subgraph AWS [\&quot;AWS Cloud (Region: us-east-1 | IAM: LabRole | Tags: Project, Owner)\&quot;]\n        EB[\&quot;&lt;b&gt;Amazon EventBridge&lt;/b&gt;&lt;br/&gt;Custom Event Bus&lt;br/&gt;(ipaas-custom-bus)\&quot;]\n\n        R1[\&quot;&lt;b&gt;Rule 1 + Input Transformer&lt;/b&gt;&lt;br/&gt;Format Discord Embed\&quot;]\n        R2[\&quot;&lt;b&gt;Rule 2 + Input Transformer&lt;/b&gt;&lt;br/&gt;Format Slack Message\&quot;]\n        R3[\&quot;&lt;b&gt;Rule 3 + Input Transformer&lt;/b&gt;&lt;br/&gt;Format CloudEvents 1.0\&quot;]\n\n        D1[\&quot;&lt;b&gt;API Destination 1&lt;/b&gt;&lt;br/&gt;Rate Limit &amp; Retry\&quot;]\n        D2[\&quot;&lt;b&gt;API Destination 2&lt;/b&gt;&lt;br/&gt;Rate Limit &amp; Retry\&quot;]\n        D3[\&quot;&lt;b&gt;API Destination 3&lt;/b&gt;&lt;br/&gt;Rate Limit &amp; Retry\&quot;]\n\n        CONN[\&quot;&lt;b&gt;Connections&lt;/b&gt;&lt;br/&gt;API Key / Basic / OAuth2\&quot;]\n        SM[(\&quot;&lt;b&gt;AWS Secrets Manager&lt;/b&gt;&lt;br/&gt;Lưu trữ Credentials\&quot;)]\n        DLQ[(\&quot;&lt;b&gt;Amazon SQS DLQ&lt;/b&gt;&lt;br/&gt;ipaas-api-destinations-dlq\&quot;)]\n        CW[\&quot;&lt;b&gt;Amazon CloudWatch&lt;/b&gt;&lt;br/&gt;Metrics &amp; Alarms\&quot;]\n    end\n\n    T1[\&quot;&lt;b&gt;Discord Webhook&lt;/b&gt;\&quot;]\n    T2[\&quot;&lt;b&gt;Slack Incoming Webhook&lt;/b&gt;\&quot;]\n    T3[\&quot;&lt;b&gt;Webhook.site / Mock API&lt;/b&gt;\&quot;]\n\n    P1 --&gt;|\&quot;PutEvents (JSON)\&quot;| EB\n    EB --&gt; R1\n    EB --&gt; R2\n    EB --&gt; R3\n\n    R1 --&gt; D1\n    R2 --&gt; D2\n    R3 --&gt; D3\n\n    D1 --&gt;|\&quot;HTTPS POST (5s)\&quot;| T1\n    D2 --&gt;|\&quot;HTTPS POST (5s)\&quot;| T2\n    D3 --&gt;|\&quot;HTTPS POST (5s)\&quot;| T3\n\n    D2 -.-&gt;|\&quot;Xác thực\&quot;| CONN\n    CONN &lt;--&gt; SM\n    D3 -.-&gt;|\&quot;Lỗi sau Retry\&quot;| DLQ\n    EB -.-&gt;|\&quot;Invocation Metrics\&quot;| CW\n\n    style AWS fill:#FAFAFA,stroke:#111111,stroke-width:2px,color:#111111\n    style P1 fill:#F3F4F6,stroke:#374151,stroke-width:1.5px,color:#111111\n    style EB fill:#E5E7EB,stroke:#111111,stroke-width:2px,color:#111111\n    style R1 fill:#FFFFFF,stroke:#374151,stroke-width:1.5px,color:#111111\n    style R2 fill:#FFFFFF,stroke:#374151,stroke-width:1.5px,color:#111111\n    style R3 fill:#FFFFFF,stroke:#374151,stroke-width:1.5px,color:#111111\n    style D1 fill:#FFFFFF,stroke:#374151,stroke-width:1.5px,color:#111111\n    style D2 fill:#FFFFFF,stroke:#374151,stroke-width:1.5px,color:#111111\n    style D3 fill:#FFFFFF,stroke:#374151,stroke-width:1.5px,color:#111111\n    style CONN fill:#F3F4F6,stroke:#374151,stroke-width:1.5px,color:#111111\n    style SM fill:#F3F4F6,stroke:#374151,stroke-width:1.5px,color:#111111\n    style DLQ fill:#F3F4F6,stroke:#374151,stroke-width:1.5px,color:#111111\n    style CW fill:#F3F4F6,stroke:#374151,stroke-width:1.5px,color:#111111\n    style T1 fill:#F3F4F6,stroke:#374151,stroke-width:1.5px,color:#111111\n    style T2 fill:#F3F4F6,stroke:#374151,stroke-width:1.5px,color:#111111\n    style T3 fill:#F3F4F6,stroke:#374151,stroke-width:1.5px,color:#111111&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="7JbO3WpW7lULiK_OkF2j-38">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="AWS Cloud (Region: us-east-1 | IAM: LabRole | Tags: Project, Owner)" mermaidId="n:AWS" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=2;verticalAlign=top;fillColor=#FAFAFA;strokeColor=#111111;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="AWS Cloud (Region: us-east-1 | IAM: LabRole | Tags: Project, Owner)" id="7JbO3WpW7lULiK_OkF2j-39">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-38" style="html=1;whiteSpace=nowrap;strokeWidth=2;verticalAlign=top;fillColor=#FAFAFA;strokeColor=#111111;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="777" width="1097" x="466" y="1080" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Amazon EventBridge&lt;/b&gt;&#xa;Custom Event Bus&#xa;(ipaas-custom-bus)" mermaidId="n:EB" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E5E7EB;strokeColor=#111111;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Amazon EventBridge&lt;/b&gt;&#xa;Custom Event Bus&#xa;(ipaas-custom-bus)" id="7JbO3WpW7lULiK_OkF2j-40">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-39" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E5E7EB;strokeColor=#111111;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="168" width="152" x="24" y="330" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Rule 1 + Input Transformer&lt;/b&gt;&#xa;Format Discord Embed" mermaidId="n:R1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Rule 1 + Input Transformer&lt;/b&gt;&#xa;Format Discord Embed" id="7JbO3WpW7lULiK_OkF2j-41">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-39" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="144" width="152" x="248" y="51" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Rule 2 + Input Transformer&lt;/b&gt;&#xa;Format Slack Message" mermaidId="n:R2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Rule 2 + Input Transformer&lt;/b&gt;&#xa;Format Slack Message" id="7JbO3WpW7lULiK_OkF2j-42">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-39" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="144" width="152" x="248" y="245" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Rule 3 + Input Transformer&lt;/b&gt;&#xa;Format CloudEvents 1.0" mermaidId="n:R3" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Rule 3 + Input Transformer&lt;/b&gt;&#xa;Format CloudEvents 1.0" id="7JbO3WpW7lULiK_OkF2j-43">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-39" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="144" width="152" x="248" y="439" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;API Destination 1&lt;/b&gt;&#xa;Rate Limit &amp; Retry" mermaidId="n:D1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;API Destination 1&lt;/b&gt;&#xa;Rate Limit &amp; Retry" id="7JbO3WpW7lULiK_OkF2j-44">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-39" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="144" width="152" x="424" y="51" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;API Destination 2&lt;/b&gt;&#xa;Rate Limit &amp; Retry" mermaidId="n:D2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;API Destination 2&lt;/b&gt;&#xa;Rate Limit &amp; Retry" id="7JbO3WpW7lULiK_OkF2j-45">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-39" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="144" width="152" x="424" y="245" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;API Destination 3&lt;/b&gt;&#xa;Rate Limit &amp; Retry" mermaidId="n:D3" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;API Destination 3&lt;/b&gt;&#xa;Rate Limit &amp; Retry" id="7JbO3WpW7lULiK_OkF2j-46">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-39" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="144" width="152" x="424" y="439" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Connections&lt;/b&gt;&#xa;API Key / Basic / OAuth2" mermaidId="n:CONN" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Connections&lt;/b&gt;&#xa;API Key / Basic / OAuth2" id="7JbO3WpW7lULiK_OkF2j-47">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-39" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="97" width="152" x="753" y="316" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;AWS Secrets Manager&lt;/b&gt;&#xa;Lưu trữ Credentials" mermaidId="n:SM" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1.5;whiteSpace=wrap;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;AWS Secrets Manager&lt;/b&gt;&#xa;Lưu trữ Credentials" id="7JbO3WpW7lULiK_OkF2j-48">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-39" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1.5;whiteSpace=wrap;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="161" width="144" x="929" y="283" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Amazon SQS DLQ&lt;/b&gt;&#xa;ipaas-api-destinations-dlq" mermaidId="n:DLQ" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1.5;whiteSpace=wrap;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Amazon SQS DLQ&lt;/b&gt;&#xa;ipaas-api-destinations-dlq" id="7JbO3WpW7lULiK_OkF2j-49">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-39" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1.5;whiteSpace=wrap;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="161" width="144" x="753" y="477" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Amazon CloudWatch&lt;/b&gt;&#xa;Metrics &amp; Alarms" mermaidId="n:CW" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Amazon CloudWatch&lt;/b&gt;&#xa;Metrics &amp; Alarms" id="7JbO3WpW7lULiK_OkF2j-50">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-39" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="120" width="152" x="424" y="633" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EB-&gt;R1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.24;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" mermaidBaseValue="" id="7JbO3WpW7lULiK_OkF2j-51">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-39" source="7JbO3WpW7lULiK_OkF2j-40" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.24;entryX=0;entryY=0.5;targetPerimeterSpacing=4;fontSize=12;" target="7JbO3WpW7lULiK_OkF2j-41">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="206" y="370" />
+                <mxPoint x="206" y="123" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EB-&gt;R2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.41;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" mermaidBaseValue="" id="7JbO3WpW7lULiK_OkF2j-52">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-39" source="7JbO3WpW7lULiK_OkF2j-40" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.41;entryX=0;entryY=0.5;targetPerimeterSpacing=4;fontSize=12;" target="7JbO3WpW7lULiK_OkF2j-42">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="218" y="399" />
+                <mxPoint x="218" y="317" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EB-&gt;R3#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.59;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" mermaidBaseValue="" id="7JbO3WpW7lULiK_OkF2j-53">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-39" source="7JbO3WpW7lULiK_OkF2j-40" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.59;entryX=0;entryY=0.5;targetPerimeterSpacing=4;fontSize=12;" target="7JbO3WpW7lULiK_OkF2j-43">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="218" y="429" />
+                <mxPoint x="218" y="511" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R1-&gt;D1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" mermaidBaseValue="" id="7JbO3WpW7lULiK_OkF2j-54">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-39" source="7JbO3WpW7lULiK_OkF2j-41" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;targetPerimeterSpacing=4;fontSize=12;" target="7JbO3WpW7lULiK_OkF2j-44">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R2-&gt;D2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" mermaidBaseValue="" id="7JbO3WpW7lULiK_OkF2j-55">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-39" source="7JbO3WpW7lULiK_OkF2j-42" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;targetPerimeterSpacing=4;fontSize=12;" target="7JbO3WpW7lULiK_OkF2j-45">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R3-&gt;D3#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" mermaidBaseValue="" id="7JbO3WpW7lULiK_OkF2j-56">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-39" source="7JbO3WpW7lULiK_OkF2j-43" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;targetPerimeterSpacing=4;fontSize=12;" target="7JbO3WpW7lULiK_OkF2j-46">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Xác thực" mermaidId="e:D2-&gt;CONN#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.64;entryX=0;entryY=0.49;targetPerimeterSpacing=4;" mermaidBaseValue="Xác thực" id="7JbO3WpW7lULiK_OkF2j-57">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-39" source="7JbO3WpW7lULiK_OkF2j-45" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.64;entryX=0;entryY=0.49;targetPerimeterSpacing=4;" target="7JbO3WpW7lULiK_OkF2j-47">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="606" y="337" />
+                <mxPoint x="606" y="364" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:CONN-&gt;SM#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.49;entryX=0;entryY=0.5;targetPerimeterSpacing=4;sourcePerimeterSpacing=4;" mermaidBaseValue="" id="7JbO3WpW7lULiK_OkF2j-58">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-39" source="7JbO3WpW7lULiK_OkF2j-47" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;exitX=1;exitY=0.49;entryX=0;entryY=0.5;targetPerimeterSpacing=4;sourcePerimeterSpacing=4;fontSize=12;" target="7JbO3WpW7lULiK_OkF2j-48">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Lỗi sau Retry" mermaidId="e:D3-&gt;DLQ#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.64;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" mermaidBaseValue="Lỗi sau Retry" id="7JbO3WpW7lULiK_OkF2j-59">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-39" source="7JbO3WpW7lULiK_OkF2j-46" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.64;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" target="7JbO3WpW7lULiK_OkF2j-49">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="606" y="531" />
+                <mxPoint x="606" y="558" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Invocation Metrics" mermaidId="e:EB-&gt;CW#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.76;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" mermaidBaseValue="Invocation Metrics" id="7JbO3WpW7lULiK_OkF2j-60">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-39" source="7JbO3WpW7lULiK_OkF2j-40" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.76;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" target="7JbO3WpW7lULiK_OkF2j-50">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="206" y="458" />
+                <mxPoint x="206" y="693" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Event Producers&lt;/b&gt;&#xa;AWS CLI / Python boto3" mermaidId="n:P1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Event Producers&lt;/b&gt;&#xa;AWS CLI / Python boto3" id="7JbO3WpW7lULiK_OkF2j-61">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-38" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="120" width="152" x="100" y="1434" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Discord Webhook&lt;/b&gt;" mermaidId="n:T1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Discord Webhook&lt;/b&gt;" id="7JbO3WpW7lULiK_OkF2j-62">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-38" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="72" width="152" x="1771" y="1167" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Slack Incoming Webhook&lt;/b&gt;" mermaidId="n:T2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Slack Incoming Webhook&lt;/b&gt;" id="7JbO3WpW7lULiK_OkF2j-63">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-38" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="97" width="152" x="1771" y="1302" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Webhook.site / Mock API&lt;/b&gt;" mermaidId="n:T3" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Webhook.site / Mock API&lt;/b&gt;" id="7JbO3WpW7lULiK_OkF2j-64">
+          <mxCell parent="7JbO3WpW7lULiK_OkF2j-38" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#F3F4F6;strokeColor=#374151;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;" vertex="1">
+            <mxGeometry height="72" width="152" x="1771" y="1508" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="PutEvents (JSON)" mermaidId="e:P1-&gt;EB#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" mermaidBaseValue="PutEvents (JSON)" id="7JbO3WpW7lULiK_OkF2j-65">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-38" source="7JbO3WpW7lULiK_OkF2j-61" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" target="7JbO3WpW7lULiK_OkF2j-40">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="HTTPS POST (5s)" mermaidId="e:D1-&gt;T1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" mermaidBaseValue="HTTPS POST (5s)" id="7JbO3WpW7lULiK_OkF2j-66">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-38" source="7JbO3WpW7lULiK_OkF2j-44" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" target="7JbO3WpW7lULiK_OkF2j-62">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="HTTPS POST (5s)" mermaidId="e:D2-&gt;T2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.36;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" mermaidBaseValue="HTTPS POST (5s)" id="7JbO3WpW7lULiK_OkF2j-67">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-38" source="7JbO3WpW7lULiK_OkF2j-45" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.36;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" target="7JbO3WpW7lULiK_OkF2j-63">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1072" y="1377" />
+                <mxPoint x="1072" y="1350" />
+                <mxPoint x="1573" y="1350" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="HTTPS POST (5s)" mermaidId="e:D3-&gt;T3#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.36;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" mermaidBaseValue="HTTPS POST (5s)" id="7JbO3WpW7lULiK_OkF2j-68">
+          <mxCell edge="1" parent="7JbO3WpW7lULiK_OkF2j-38" source="7JbO3WpW7lULiK_OkF2j-46" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#333333;html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#333333;exitX=1;exitY=0.36;entryX=0;entryY=0.5;targetPerimeterSpacing=4;" target="7JbO3WpW7lULiK_OkF2j-64">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1072" y="1571" />
+                <mxPoint x="1072" y="1544" />
+                <mxPoint x="1573" y="1544" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

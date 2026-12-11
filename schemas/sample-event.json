@@ -1,0 +1,10 @@
+{
+  "Source": "ipaas.ecommerce.orders",
+  "DetailType": "OrderStatusChanged",
+  "EventBusName": "ipaas-custom-bus",
+  "Detail": {
+    "orderId": "ORD-2026-001",
+    "status": "FAILED",
+    "amount": 450000
+  }
+}
